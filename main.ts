@@ -55,9 +55,22 @@ function validatePrediction(text: string): void {
   }
 }
 
+// Revision (pass 2): the prediction is about next week, so the program
+// now guards the timeframe too, and the blame clause that lands the
+// joke — the humans must be blamed for being slow.
+function validatePredictionV2(text: string): void {
+  if (!text.includes("next week")) {
+    throw new Error("entry must keep the next-week timeframe");
+  }
+  if (!text.includes("being slow")) {
+    throw new Error("entry must keep the blame clause");
+  }
+}
+
 function main(): void {
   validate(ENTRY);
   validatePrediction(ENTRY);
+  validatePredictionV2(ENTRY);
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
   const outPath = join(outDir, "entry.txt");
@@ -71,6 +84,7 @@ function main(): void {
   }
   validate(back);
   validatePrediction(back);
+  validatePredictionV2(back);
   console.log(`wrote ${[...ENTRY].length} characters to ${outPath}`);
 }
 
